@@ -1,3 +1,77 @@
+# [26.1.11](https://github.com/pegasystems/angular-sdk/tree/release/26.1.11)
+
+## Breaking changes
+
+*   Upgraded the `Angular` version to 22 and the `TypeScript` version to 6.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+*   Upgraded `@pega/auth` to version 0.3.x.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+
+## Non Breaking changes
+
+### **Dependencies & Infrastructure**
+
+*   The **@angular-builders/custom-webpack** and **copy-webpack-plugin** packages have been removed, along with `extra-webpack.config.js`. The `build`, `serve`, `extract-i18n`, and `test` targets in `angular.json` now use `@angular/build`, and `auth.html` and `authDone.js` are copied from `@pega/auth` through the `assets` option. The unused Protractor `e2e` target has been removed.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+*   The deprecated **@angular/animations** package is no longer used. Its entry has been removed from `overrides` in `package.json`, and the application no longer calls `provideAnimations()`. The application now calls `provideHttpClient(withXhr())`.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+*   The ESLint configuration now uses the premade configs from **angular-eslint**, because the version 22 `@angular-eslint/eslint-plugin` and `@angular-eslint/eslint-plugin-template` packages no longer export them. The `@angular-eslint/prefer-on-push-component-change-detection` rule is turned off because the sample components use `ChangeDetectionStrategy.Eager`.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+*   All `overrides` have been removed from `package.json`. **@pega/angular-sdk-components** 0.26.8 supports Angular 22 through **mat-tel-input** 22.0.0 and **@dintecom/ngx-currency**, so the Angular, `mat-tel-input`, and `ngx-currency` overrides are no longer needed.
+    * Github: [PR-904](https://github.com/pegasystems/angular-sdk/pull/904)
+*   The following table lists the packages that have been added:
+
+| Package | Added version |
+| :--- | :--- |
+| **@angular/build** | 22.3.0 |
+| **@angular/language-service** | 22.3.2 |
+| **angular-eslint** | 22.8.0 |
+| **istanbul-lib-instrument** | 6.0.3 |
+
+*   The following table lists the packages that have been removed:
+
+| Package | Removed version |
+| :--- | :--- |
+| **@angular-builders/custom-webpack** | 21.1.0 |
+| **copy-webpack-plugin** | 14.0.0 |
+| **lodash.get** | 4.4.2 |
+
+*   The following table lists the packages whose versions have been updated:
+
+| Package | Updated version |
+| :--- | :--- |
+| **@angular/cli** | 22.3.0 |
+| **@angular/common** | 22.3.2 |
+| **@angular/compiler** | 22.3.2 |
+| **@angular/compiler-cli** | 22.3.2 |
+| **@angular/core** | 22.3.2 |
+| **@angular/forms** | 22.3.2 |
+| **@angular/platform-browser** | 22.3.2 |
+| **@angular/platform-browser-dynamic** | 22.3.2 |
+| **@angular/router** | 22.3.2 |
+| **@angular-devkit/build-angular** | 22.3.0 |
+| **@angular-devkit/core** | 22.3.0 |
+| **@angular-eslint/eslint-plugin** | 22.8.0 |
+| **@angular-eslint/eslint-plugin-template** | 22.8.0 |
+| **@angular-eslint/template-parser** | 22.8.0 |
+| **@pega/angular-sdk-components** | 0.26.8 |
+| **@pega/angular-sdk-overrides** | 0.26.8 |
+| **@pega/auth** | 0.3.5 |
+| **@chromatic-com/storybook** | 5.6.1 |
+| **@eslint-react/eslint-plugin** | 5.30.8 |
+| **@playwright/test** | 1.65.2 |
+| **compressing** | 2.1.6 |
+| **eslint** | 10.16.0 |
+| **eslint-plugin-jest** | 29.17.2 |
+| **eslint-plugin-sonarjs** | 4.2.3 |
+| **postcss** | 8.5.34 |
+| **prettier** | 3.10.2 |
+| **styled-components** | 6.7.0 |
+| **tslib** | 2.9.1 |
+| **typescript** | 6.0.3 |
+| **typescript-eslint** | 8.75.0 |
+| **webpack** | 5.113.0 |
+
 # [26.1.10](https://github.com/pegasystems/angular-sdk/tree/release/26.1.10)
 
 ### **Features**
