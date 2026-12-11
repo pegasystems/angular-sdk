@@ -1,8 +1,7 @@
 import { globalIgnores } from 'eslint/config';
 import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import angular from '@angular-eslint/eslint-plugin';
-import angularTemplate from '@angular-eslint/eslint-plugin-template';
+import angular from 'angular-eslint';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import eslintReact from '@eslint-react/eslint-plugin';
 import sonarjs from 'eslint-plugin-sonarjs';
@@ -49,13 +48,12 @@ export default defineConfig([
   {
     files: angularSourceFiles,
     ignores: customConstellationFiles,
-    extends: [eslint.configs.recommended, tseslint.configs.recommended, tseslint.configs.stylistic],
-    processor: angularTemplate.processors['extract-inline-html'],
-    plugins: { '@angular-eslint': angular, '@angular-eslint/template': angularTemplate },
+    extends: [eslint.configs.recommended, ...tseslint.configs.recommended, ...tseslint.configs.stylistic, ...angular.configs.tsRecommended],
+    processor: angular.createProcessor(),
     rules: {
-      ...angular.configs.recommended.rules,
       '@angular-eslint/prefer-inject': 'off',
       '@angular-eslint/prefer-standalone': 'off',
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/no-empty-lifecycle-method': 'off',
       '@angular-eslint/directive-selector': ['error', { type: 'attribute', style: 'camelCase', prefix: ['app'] }],
       '@angular-eslint/component-selector': [
@@ -84,10 +82,9 @@ export default defineConfig([
     files: ['src/app/**/*.html'],
     ignores: ['src/app/_components/custom-constellation/**'],
     languageOptions: { parser: angularTemplateParser },
-    plugins: { '@angular-eslint/template': angularTemplate },
+    extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
+    processor: angular.createProcessor(),
     rules: {
-      ...angularTemplate.configs.recommended.rules,
-      ...angularTemplate.configs.accessibility.rules,
       '@angular-eslint/template/prefer-control-flow': 'off',
       '@angular-eslint/template/eqeqeq': 'off',
       '@angular-eslint/template/alt-text': 'off',
