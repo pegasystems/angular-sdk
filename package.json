@@ -62,7 +62,7 @@
     "@angular/core": "^22.3.2",
     "@angular/forms": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
-    "@angular/platform-browser-dynamic": "^22.3.2",
+    "@angular/platform-browser-dynamic": "^22.3.3",
     "@angular/router": "^22.3.2",
     "@pega/angular-sdk-components": "~0.26.8",
     "@pega/auth": "^0.3.5",
